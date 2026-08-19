@@ -19,7 +19,7 @@ except Exception:
         return False
 
     _DOTENV_AVAILABLE = False
-from supabase import create_client, Client
+#from supabase import create_client, Client
 from streamlit_option_menu import option_menu
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
