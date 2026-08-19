@@ -45,13 +45,24 @@ st.set_page_config(
 # Load .env
 load_dotenv()
 
+def get_setting(name):
+    value = os.getenv(name)
+    if value:
+        return value
+
+    try:
+        return st.secrets[name]
+    except Exception:
+        return None
+
+
 # Get Supabase credentials
-SUPABASE_URL = os.getenv("SUPABASE_URL")
-SUPABASE_KEY = os.getenv("SUPABASE_KEY")
+SUPABASE_URL = get_setting("SUPABASE_URL")
+SUPABASE_KEY = get_setting("SUPABASE_KEY")
 
 # Check credentials
 if not SUPABASE_URL or not SUPABASE_KEY:
-    st.error("Supabase URL or Key is missing in .env file")
+    st.error("Supabase URL or Key is missing. Add SUPABASE_URL and SUPABASE_KEY to Streamlit secrets.")
     st.stop()
 
 # Connect Supabase
